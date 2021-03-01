@@ -10,3 +10,6 @@ There are simple steps. You just need to update your provider settings in `Passp
 | `authorizationURL` | No Need |
 | `tokenURL` | No Need |
 | `userInfoURL` | No Need | 
+
+
+More docs: https://github.com/GluuFederation/docs-gluu-server-prod/pull/61/commits/dcd6f83040ed9181ff4b4ccd6303b3d4c2d7fc90
