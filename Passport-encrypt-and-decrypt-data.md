@@ -21,7 +21,7 @@ function dencrypt (encrypted) {
 
 const obj = {
   uid: ['wXbK1-xNlHwKFPYk4cMhCdPrMur--DZ_nqm_UIiaWOw'],
-  mail: ['virat@gluu.org'],
+  mail: ['test@gluu.org'],
   cn: ['unicθde tεster'],
   displayName: ['unicθde tεster'],
   givenName: ['unicθde tεster'],
