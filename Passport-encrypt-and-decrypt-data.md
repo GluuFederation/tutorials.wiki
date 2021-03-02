@@ -1,3 +1,4 @@
+```
 const crypto = require('crypto')
 const secretKey = 'bfRsJt6kwwCzIdLijzIJGHOA'
 
@@ -34,3 +35,5 @@ const decData = dencrypt(encData)
 console.log(encData)
 console.log('----------')
 console.log(decData)
+
+```
