@@ -8,7 +8,7 @@ There are simple steps. You just need to update your provider settings in `Passp
 | `clientSecret` | `client_secret`|
 | `issuer` | `issuer` |
 | `scope` | `scope` |
-| No Need | `token_endpoint_auth_method` |
+| No Need | `token_endpoint_auth_method: client_secret_post` |
 | `authorizationURL` | No Need |
 | `tokenURL` | No Need |
 | `userInfoURL` | No Need | 
@@ -67,21 +67,22 @@ The target is to update `gluuPassportConfiguration`
 {
   "id": "p2gluu",
   "displayName": "p2gluu",
-  "type": "openidconnect",
-  "mapping": "openidconnect-default",
-  "passportStrategyId": "passport-openidconnect",
+  --update data--> "type": "openid-client",
+  --update data--> "mapping": "openid-client",
+  --update data--> "passportStrategyId": "openid-client",
   "enabled": true,
   "callbackUrl": "https://gluu.mali.org/passport/auth/p2gluu/callback",
   "requestForEmail": false,
   "emailLinkingSafe": false,
   "options": {
-    "userInfoURL": "https://p2.gluu.org/oxauth/restv1/userinfo",
-    "clientID": "ec9acf0a-f662-428d-b2cf-cf1676c512bc",
-    "tokenURL": "https://p2.gluu.org/oxauth/restv1/token",
-    "authorizationURL": "https://p2.gluu.org/oxauth/restv1/authorize",
+    --remove key--> "userInfoURL"
+    --update key--> "client_id": "ec9acf0a-f662-428d-b2cf-cf1676c512bc",
+    --remove key--> "tokenURL"
+    --remove key--> "authorizationURL"
     "scope": "[\"openid\", \"email\", \"profile\"]",
-    "clientSecret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
-    "issuer": "https://p2.gluu.org"
+    --update key--> "client_secret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
+    "issuer": "https://p2.gluu.org",
+    --add key/value--> token_endpoint_auth_method: "client_secret_post"
   }
 }
 ```
