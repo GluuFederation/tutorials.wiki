@@ -35,43 +35,4 @@ The target is to update `gluuPassportConfiguration`
 1. now update data like below
    | old | New |
    |-----|-----|
-   | ```{
-      "id": "p2gluu",
-      "displayName": "p2gluu",
-      "type": "openidconnect",
-      "mapping": "openidconnect-default",
-      "passportStrategyId": "passport-openidconnect",
-      "enabled": true,
-      "callbackUrl": "https://gluu.mali.org/passport/auth/p2gluu/callback",
-      "requestForEmail": false,
-      "emailLinkingSafe": false,
-      "options": {
-        "userInfoURL": "https://p2.gluu.org/oxauth/restv1/userinfo",
-        "clientID": "ec9acf0a-f662-428d-b2cf-cf1676c512bc",
-        "tokenURL": "https://p2.gluu.org/oxauth/restv1/token",
-        "authorizationURL": "https://p2.gluu.org/oxauth/restv1/authorize",
-        "scope": "[\"openid\", \"email\", \"profile\"]",
-        "clientSecret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
-        "issuer": "https://p2.gluu.org"
-      }
-    }```|```{
-      "id": "p2gluu",
-      "displayName": "p2gluu",
-      "type": "openidconnect",
-      "mapping": "openidconnect-default",
-      "passportStrategyId": "passport-openidconnect",
-      "enabled": true,
-      "callbackUrl": "https://gluu.mali.org/passport/auth/p2gluu/callback",
-      "requestForEmail": false,
-      "emailLinkingSafe": false,
-      "options": {
-        "userInfoURL": "https://p2.gluu.org/oxauth/restv1/userinfo",
-        "clientID": "ec9acf0a-f662-428d-b2cf-cf1676c512bc",
-        "tokenURL": "https://p2.gluu.org/oxauth/restv1/token",
-        "authorizationURL": "https://p2.gluu.org/oxauth/restv1/authorize",
-        "scope": "[\"openid\", \"email\", \"profile\"]",
-        "clientSecret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
-        "issuer": "https://p2.gluu.org"
-      }
-    }```|
-   
+   |```{"id":"p2gluu","displayName":"p2gluu","type":"openidconnect","mapping":"openidconnect-default","passportStrategyId":"passport-openidconnect","enabled":true,"callbackUrl":"https://gluu.mali.org/passport/auth/p2gluu/callback","requestForEmail":false,"emailLinkingSafe":false,"options":{"userInfoURL":"https://p2.gluu.org/oxauth/restv1/userinfo","clientID":"ec9acf0a-f662-428d-b2cf-cf1676c512bc","tokenURL":"https://p2.gluu.org/oxauth/restv1/token","authorizationURL":"https://p2.gluu.org/oxauth/restv1/authorize","scope":"[\"openid\", \"email\", \"profile\"]","clientSecret":"DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob","issuer":"https://p2.gluu.org"}}```|```{"id":"p2gluu","displayName":"p2gluu","type":"openidconnect","mapping":"openidconnect-default","passportStrategyId":"passport-openidconnect","enabled":true,"callbackUrl":"https://gluu.mali.org/passport/auth/p2gluu/callback","requestForEmail":false,"emailLinkingSafe":false,"options":{"userInfoURL":"https://p2.gluu.org/oxauth/restv1/userinfo","clientID":"ec9acf0a-f662-428d-b2cf-cf1676c512bc","tokenURL":"https://p2.gluu.org/oxauth/restv1/token","authorizationURL":"https://p2.gluu.org/oxauth/restv1/authorize","scope":"[\"openid\", \"email\", \"profile\"]","clientSecret":"DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob","issuer":"https://p2.gluu.org"}}```|
