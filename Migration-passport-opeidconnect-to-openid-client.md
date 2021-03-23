@@ -35,7 +35,7 @@ The target is to update `gluuPassportConfiguration`
 1. now update data like below
    | old | New |
    |-----|-----|
-   | <pre>{
+   | ```{
       "id": "p2gluu",
       "displayName": "p2gluu",
       "type": "openidconnect",
@@ -54,7 +54,7 @@ The target is to update `gluuPassportConfiguration`
         "clientSecret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
         "issuer": "https://p2.gluu.org"
       }
-    }</pre>|<pre>{
+    }```|```{
       "id": "p2gluu",
       "displayName": "p2gluu",
       "type": "openidconnect",
@@ -73,5 +73,5 @@ The target is to update `gluuPassportConfiguration`
         "clientSecret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
         "issuer": "https://p2.gluu.org"
       }
-    }</pre>|
+    }```|
    
