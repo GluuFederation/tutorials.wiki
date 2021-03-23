@@ -67,22 +67,22 @@ The target is to update `gluuPassportConfiguration`
 {
   "id": "p2gluu",
   "displayName": "p2gluu",
-  --update data--> "type": "openid-client",
-  --update data--> "mapping": "openid-client",
-  --update data--> "passportStrategyId": "openid-client",
+  --update_data--> "type": "openid-client",
+  --update_data--> "mapping": "openid-client",
+  --update_data--> "passportStrategyId": "openid-client",
   "enabled": true,
   "callbackUrl": "https://gluu.mali.org/passport/auth/p2gluu/callback",
   "requestForEmail": false,
   "emailLinkingSafe": false,
   "options": {
-    --remove key--> "userInfoURL"
-    --update key--> "client_id": "ec9acf0a-f662-428d-b2cf-cf1676c512bc",
-    --remove key--> "tokenURL"
-    --remove key--> "authorizationURL"
+    --remove_key--> "userInfoURL"
+    --update_key--> "client_id": "ec9acf0a-f662-428d-b2cf-cf1676c512bc",
+    --remove_key--> "tokenURL"
+    --remove_key--> "authorizationURL"
     "scope": "[\"openid\", \"email\", \"profile\"]",
-    --update key--> "client_secret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
+    --update-key--> "client_secret": "DEmnRc2ZY9JV3KddpXDXy5wFGrHxCjI5DOrbrOob",
     "issuer": "https://p2.gluu.org",
-    --add key/value--> token_endpoint_auth_method: "client_secret_post"
+    --add_key_value--> token_endpoint_auth_method: "client_secret_post"
   }
 }
 ```
