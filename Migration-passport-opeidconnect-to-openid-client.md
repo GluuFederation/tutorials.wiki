@@ -25,6 +25,8 @@ The target is to update `gluuPassportConfiguration`
 
 ![gluupassportconfig](https://user-images.githubusercontent.com/39133739/112149311-d8345c00-8c04-11eb-898d-7d08ead8f258.png)
 
+## Steps / Info
+
 1. fetch `gluuPassportConfiguration`
 1. find `providers` with `"type": "openidconnect"` data. It is Array. Like in below example: there is one data with `"type": "openidconnect"`. 
    
