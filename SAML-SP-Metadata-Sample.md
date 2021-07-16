@@ -65,3 +65,7 @@ crz/sh77342B2USUYB5Ujz3sJh0i2Wk5z/rqlp/rq8y0txXEt6QrRG/LXCAg
     </samlp:RequestedAuthnContext>
 </samlp:AuthnRequest>
 ```
+
+## SAML AuthnRequest schema
+
+https://docs.oasis-open.org/security/saml/v2.0/saml-schema-protocol-2.0.xsd
