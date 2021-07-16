@@ -1,4 +1,4 @@
-```
+```xml
 <?xml version="1.0"?>
 <EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="passport_saml_rp" ID="passport_saml_rp">
   <SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
@@ -39,7 +39,7 @@ crz/sh77342B2USUYB5Ujz3sJh0i2Wk5z/rqlp/rq8y0txXEt6QrRG/LXCAg
 
 ## Authn Request Sample
 
-```
+```xml
 <?xml version="1.0"?>
 <samlp:AuthnRequest
     AssertionConsumerServiceURL="https://gluu.mali.org/passport/auth/saml/p2saml/callback"
