@@ -150,3 +150,84 @@ https://docs.oasis-open.org/security/saml/v2.0/saml-schema-protocol-2.0.xsd
     </saml2:EncryptedAssertion>
 </saml2p:Response>
 ```
+
+
+## Assertion xml
+
+```xml
+<saml2:Assertion xmlns:saml2="urn:oasis:names:tc:SAML:2.0:assertion" ID="_23457b81e95aafb78b685887421516f8" IssueInstant="2021-07-20T09:36:29.141Z" Version="2.0">
+   <saml2:Issuer>https://xx.xxx.org/idp/shibboleth</saml2:Issuer>
+   <saml2:Subject>
+      <saml2:EncryptedID>
+         <xenc:EncryptedData xmlns:xenc="http://www.w3.org/2001/04/xmlenc#" Id="_2dac095d432e3ccefd4e7f0c901409e8" Type="http://www.w3.org/2001/04/xmlenc#Element">
+            <xenc:EncryptionMethod xmlns:xenc="http://www.w3.org/2001/04/xmlenc#" Algorithm="http://www.w3.org/2001/04/xmlenc#aes256-cbc"/>
+            <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+               <xenc:EncryptedKey xmlns:xenc="http://www.w3.org/2001/04/xmlenc#" Id="_569593fcd75c154530bae912e71fc1eb" Recipient="urn:test:example">
+                  <xenc:EncryptionMethod xmlns:xenc="http://www.w3.org/2001/04/xmlenc#" Algorithm="http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p">
+                     <ds:DigestMethod xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                  </xenc:EncryptionMethod>
+                  <ds:KeyInfo>
+                     <ds:X509Data>
+                        <ds:X509Certificate>MIIDVTCCAj0CFAH2tmMQZLThYtc6eA4b+JWBE3c5MA0GCSqGSIb3DQEBCwUAMGcxCzAJBgNVBAYT
+                           AlVTMQswCQYDVQQIDAJVczELMAkGA1UEBwwCVVMxCzAJBgNVBAoMAlVTMRIwEAYDVQQDDAlsb2Nh
+                           bGhvc3QxHTAbBgkqhkiG9w0BCQEWDmtpcmFuQGdsdXUub3JnMB4XDTIxMDYyOTEzMDczNloXDTIy
+                           MDYyOTEzMDczNlowZzELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAlVzMQswCQYDVQQHDAJVUzELMAkG
+                           A1UECgwCVVMxEjAQBgNVBAMMCWxvY2FsaG9zdDEdMBsGCSqGSIb3DQEJARYOa2lyYW5AZ2x1dS5v
+                           cmcwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDDNvDNTOdlxb0uZhE8F2svUbBn1VrV
+                           qamViWtvMFCXsW5ocNk8WAVrxflr27BRM5kd7BRuokyPNzn88q20oysgFIwkS7/+6+8hPBzU5kEQ
+                           M3+8yJA5wIALypB4QDvJ5w8r3VOkmmjb7JSTONXRL4lTS452e4ZtALm6I5i+zB5Ix7NysZoDosTG
+                           vn2QJCuOtHwfqvZ3UFV/8VF0/BWiw2oATUE5LMbbVmJ++/HiC1RXdvCteUe7TQLTrvgOAJxwIl08
+                           cflbERhIG0szindKprcwKInQqSnZ6v9/RBRz4MC94qFWoLqNiIddrh3Kl9SjA+oJobGo/Yly2M6Y
+                           Iph4f/IfAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAE+H2WoxA3RKv2EQbMVjcPdCYDM/N0glakSS
+                           KT0FxOHugFOGlNRgKkrHbZzdoJm/+2rgFk2KyY4iRynY3x/tCuB/PbFg8w79YYfDovTgs99zMy6T
+                           NABf+Zf13OjmxrjgdgHgxyhWoytfI3xZsi2VmU+hkwtwpPTdzQI9gyy++KuEaCwwBJ+uq40Pgdao
+                           ffxB/aYrDgz1VLLfuXv+QYfkOJ5DBk667FnTkKYyCnhgmJDL5plwfpWVQXGFhRI2R7ckyw1uZUci
+                           z4riAqe/1lg9x7EKmMqFmB8b3yeFRCGxrBj/mCfj1enjMs8jZBHtmOql4t0TBgqTcdpqALwK74Wt
+                           /nc=
+                        </ds:X509Certificate>
+                     </ds:X509Data>
+                  </ds:KeyInfo>
+                  <xenc:CipherData xmlns:xenc="http://www.w3.org/2001/04/xmlenc#">
+                     <xenc:CipherValue>t98c0ekmgVHk4D4U63KK1JA/UdX6mz8cA8hpaRPQgEGg5x9+/KkFca3gizjQmG98qUtdAdx6br40REadM1frvCJtVM89u1H+4wCJsJzrtzJ02yefU/y1fcNBM91I/MUKOLWSpUeLaLwfOSuD5tkjHjmrMbsytR3hFwDJL+xtMoScRSMlmGUXZN6YBjOczcGFK0bG50pzq2XJRCxpdc/rP8XWvXVdFTeOUmoOzL1iRk4LYOi74navG9nwKJYC53Gw0vAXj2mGGwb+6/HhyATPKcNPJcp6uSRvpZQXGfRUCRRRxqSRHALz+l5OXOMxCSi+6ZKKlS6owOhSuMXP/8p3kA==</xenc:CipherValue>
+                  </xenc:CipherData>
+               </xenc:EncryptedKey>
+            </ds:KeyInfo>
+            <xenc:CipherData xmlns:xenc="http://www.w3.org/2001/04/xmlenc#">
+               <xenc:CipherValue>Cw7JY/HA9KlKycYp9MxfnLO7FZqxBs/7ioY9fujB9FCLEt8qXSRTahRNBhe0/tFgi0GPrTm6wKCeMj552ugVYnzkXzh9IhT97MqztaEEhtJa9UWkmRHoNk5kyO+/rVK7TVDit5W4rNqGnOT9zuWMShxSsTc8gKm9EW4XAXOJDQcFR5NjpU703LDgdKbv4iOZe8a9Ddxzk8YOzPfT+n5X57ho9PBZPh8OroG8GjA19KlP1S5h7HZwNlcXdUwWeSZUKez/t4K10Crnu+/MOAfwcpShefEsOXHGPMiuV9okHd7o/0TBMY49pDGVTC8+1GjiQKgOiJgi7HSeEjqphp1nUICVRwrjbtBijaWY7+z/v8fIKkvW0Ec2/ARlbRWPegUObJGw/sw4i0LAhb3HOQZPn/8mAQZP4RTS3TcOitzwG7pb9iuv4IrlBiYnzjAvxdwgVvV/QOzChnJ8dzYxQansjQlGOgZVQGvk/8sr00gjffkECVZ8BckMaT33JykMCkRj</xenc:CipherValue>
+            </xenc:CipherData>
+         </xenc:EncryptedData>
+      </saml2:EncryptedID>
+      <saml2:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
+         <saml2:SubjectConfirmationData Address="103.206.138.15" InResponseTo="_b0b25489e26d73398a4f" NotOnOrAfter="2021-07-20T09:41:29.160Z" Recipient="https://gluu.mali.org/passport/auth/saml/p2saml/callback"/>
+      </saml2:SubjectConfirmation>
+   </saml2:Subject>
+   <saml2:Conditions NotBefore="2021-07-20T09:36:29.141Z" NotOnOrAfter="2021-07-20T09:41:29.141Z">
+      <saml2:AudienceRestriction>
+         <saml2:Audience>urn:test:example</saml2:Audience>
+      </saml2:AudienceRestriction>
+   </saml2:Conditions>
+   <saml2:AuthnStatement AuthnInstant="2021-07-20T09:36:29.030Z" SessionIndex="_8ae222478ae51148c01c7b6b3b05b06b">
+      <saml2:SubjectLocality Address="103.206.138.15"/>
+      <saml2:AuthnContext>
+         <saml2:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport</saml2:AuthnContextClassRef>
+      </saml2:AuthnContext>
+   </saml2:AuthnStatement>
+   <saml2:AttributeStatement>
+      <saml2:Attribute FriendlyName="mail" Name="urn:oid:0.9.2342.19200300.100.1.3" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+         <saml2:AttributeValue>dhoni@gluu.org</saml2:AttributeValue>
+      </saml2:Attribute>
+      <saml2:Attribute FriendlyName="inum" Name="urn:oid:1.3.6.1.4.1.48710.1.3.117" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+         <saml2:AttributeValue>0e317005-b2bb-4682-a7ab-7d86510d843c</saml2:AttributeValue>
+      </saml2:Attribute>
+      <saml2:Attribute FriendlyName="uid" Name="urn:oid:0.9.2342.19200300.100.1.1" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+         <saml2:AttributeValue>dhoni</saml2:AttributeValue>
+      </saml2:Attribute>
+      <saml2:Attribute FriendlyName="displayName" Name="urn:oid:2.16.840.1.113730.3.1.241" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+         <saml2:AttributeValue>dhoni</saml2:AttributeValue>
+      </saml2:Attribute>
+      <saml2:Attribute FriendlyName="givenName" Name="urn:oid:2.5.4.42" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+         <saml2:AttributeValue>dhoni</saml2:AttributeValue>
+      </saml2:Attribute>
+   </saml2:AttributeStatement>
+</saml2:Assertion>
+```
