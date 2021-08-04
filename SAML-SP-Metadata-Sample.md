@@ -50,7 +50,7 @@ crz/sh77342B2USUYB5Ujz3sJh0i2Wk5z/rqlp/rq8y0txXEt6QrRG/LXCAg
     <saml:Issuer xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion">
             urn:test:example
     </saml:Issuer>
-    <samlp:Extensions>
+    <samlp:Extensions xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol">
       <md:RequestedAttribute xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" isRequired="true" Name="Lastname" />
       <vetuma xmlns="urn:vetuma:SAML:2.0:extensions">
         <LG>sv</LG>
