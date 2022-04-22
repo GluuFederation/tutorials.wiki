@@ -45,8 +45,8 @@ const options = {
         'urn:ietf:params:oauth:client-assertion-type:jwt-bearer',
     client_assertion: token,
     client_id: clientId,
-    username: 'admin',
-    password: 'Admin@123',
+    username: 'xxxx',
+    password: 'xxx@xxx',
     scope: 'openid profile'
   }
 }
