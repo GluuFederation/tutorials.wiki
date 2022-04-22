@@ -58,3 +58,49 @@ got.post(tokenEndpoint, options)
 .catch(error => console.log('E R R O R :', error))
 
 ```
+
+#### Example keys
+
+Note: Do not use it for production. It is just for testing
+
+```
+{
+    "keys": [
+        {
+            "kty": "EC",
+            "d": "xFk0rsNpw4qYKubI00W-x2v3Kky3sEcsknbaproD6u0",
+            "use": "sig",
+            "crv": "P-256",
+            "kid": "qwertyuiop",
+            "x": "wwkzc-dRkv5YXPCKBNva1xsXrlQUSGcUdc_s_X566ZY",
+            "y": "Ovh9sgT5f3Sll6fvTSKxp-9rbt-nsIWcaEQRfd8E7z4",
+            "alg": "ES256"
+        }
+    ]
+}
+```
+
+```
+-----BEGIN PRIVATE KEY-----
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDEWTSuw2nDipgq5sjT
+Rb7Ha/cqTLewRyySdtqmugPq7Q==
+-----END PRIVATE KEY-----
+```
+
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwwkzc+dRkv5YXPCKBNva1xsXrlQU
+SGcUdc/s/X566ZY6+H2yBPl/dKWXp+9NIrGn72tu36ewhZxoRBF93wTvPg==
+-----END PUBLIC KEY-----
+```
+
+```
+-----BEGIN CERTIFICATE-----
+MIIBGzCBwqADAgECAgYBgFCSqUwwCgYIKoZIzj0EAwIwFTETMBEGA1UEAwwKcXdl
+cnR5dWlvcDAeFw0yMjA0MjIwOTIwMzBaFw0yMzAyMTYwOTIwMzBaMBUxEzARBgNV
+BAMMCnF3ZXJ0eXVpb3AwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATDCTNz51GS
+/lhc8IoE29rXGxeuVBRIZxR1z+z9fnrpljr4fbIE+X90pZen700isafva27fp7CF
+nGhEEX3fBO8+MAoGCCqGSM49BAMCA0gAMEUCIQDs6XKf6w8Ayeh7UaXkvoSjIdfF
+QhpZFkNzuBuX4j4gwAIgfvFwrrtv95ZqwpV5QXjE71SL8OSGLWccRDaVZ7TLxLE=
+-----END CERTIFICATE-----
+```
