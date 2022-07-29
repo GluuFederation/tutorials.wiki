@@ -36,9 +36,9 @@ In the below flow diagram you can see how the passport encrypts and sign the use
 
 On the Janssen server side the verification of jwt, decryption of data, add/update user into LDAP, and authenticate user, all these things happen in [Passport Social authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py). You can check logic and flow in [the script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py).
 
-![jans-passport-data](https://user-images.githubusercontent.com/39133739/181759914-a89bb296-fd98-4856-a611-567b68593a07.png)
-
 [sequencediagram.org source file is here](https://github.com/GluuFederation/tutorials/files/9219915/passport-data-sequence.txt)
+
+![jans-passport-data](https://user-images.githubusercontent.com/39133739/181759914-a89bb296-fd98-4856-a611-567b68593a07.png)
 
 # Setup and configurations
 
