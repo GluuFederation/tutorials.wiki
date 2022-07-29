@@ -1,6 +1,6 @@
 # Overview
 
-The [Janssen](https://github.com/JanssenProject/jans) platform provides the facility to make a fully customizable authentication flow. In these docs, We will guide you on how to add Inbound identity support in Janssen.
+The [Janssen](https://github.com/JanssenProject/jans) platform provides the facility to make a fully customizable authentication flow. In these docs, We will guide you on how to add social login support in Janssen.
 
 # Table of contents
 
