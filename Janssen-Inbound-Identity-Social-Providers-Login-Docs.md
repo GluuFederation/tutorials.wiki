@@ -6,7 +6,7 @@ The [Janssen](https://github.com/JanssenProject/jans) platform provides the faci
 
 - [What is Inbound identity?](#what-is-inbound-identity)
 - [Prerequisites](#prerequisites)
-  - [Data communication/pass between passport and jans-server](#data-communicationpass-between-passport-and-jans-server)
+- [How does passport pass user-data securely to the janssen server?](##howwhat-data-passport-pass-to-the-janssen-server)
 - [Setup and configurations](#setup-and-configurations)
   - [Setup Passport JS Project](#setup-passport-js-project)
   - [Apache proxy setup](#apache-proxy-setup)
@@ -30,7 +30,7 @@ You can add any external social login options(e.g. google, facebook), authentica
 - External Social Provider credentials: we are going to integrate google as an external provider so create credentials from [google developer portal](https://console.developers.google.com/apis/credentials)
 - RP application: This is your application that will be used by your users and where you want to add this auth feature. 
 
-# How/What data passport pass to the Janssen server?
+# How does a passport pass user data securely to the Janssen server?
 
 In the below flow diagram you can see how the passport encrypts and sign the user data and pass it to the Janssen server.
 
