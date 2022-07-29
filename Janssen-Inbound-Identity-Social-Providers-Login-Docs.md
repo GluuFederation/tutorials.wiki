@@ -6,7 +6,7 @@ The [Janssen](https://github.com/JanssenProject/jans) platform provides the faci
 
 - [What is Inbound identity?](#what-is-inbound-identity)
 - [Prerequisites](#prerequisites)
-- [How does passport pass user-data securely to the janssen server?](##howwhat-data-passport-pass-to-the-janssen-server)
+- [How does passport pass user-data securely to the janssen server?](#how-does-a-passport-pass-user-data-securely-to-the-janssen-server)
 - [Setup and configurations](#setup-and-configurations)
   - [Setup Passport JS Project](#setup-passport-js-project)
   - [Apache proxy setup](#apache-proxy-setup)
