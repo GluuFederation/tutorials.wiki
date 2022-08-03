@@ -1,42 +1,28 @@
 # Overview
 
-The [Janssen](https://github.com/JanssenProject/jans) platform provides the facility to make a fully customizable authentication flow. In these docs, We will guide you on how to add social login support in Janssen.
+This is a guide for user authentication at any external Social Providers(Google, Apple, Facebook, etc) using Passport-JS(a.k.a "inbound identity").
 
-# Table of contents
+# Components
 
-- [What is Inbound identity?](#what-is-inbound-identity)
-- [Prerequisites](#prerequisites)
-- [How does passport pass user-data securely to the janssen server?](#how-does-a-passport-pass-user-data-securely-to-the-janssen-server)
-- [Setup and configurations](#setup-and-configurations)
-  - [Setup Passport JS Project](#setup-passport-js-project)
-  - [Apache proxy setup](#apache-proxy-setup)
-  - [Add passport-social script](#add-passport-social-script)
-  - [Generate Keystore](#generate-keystore)
-- [Testing at RP application](#testing-at-rp-application)
-
-# What is Inbound identity?
-
-You can add any external social login options(e.g. google, facebook), authentications, and add authenticated users to your Janssen server.
-
-![jans-passport-inbound-identity](https://user-images.githubusercontent.com/39133739/182106547-7082409c-2567-4b7c-89a3-72eb655fc22a.png)
-
-[sequencediagram.org source file is here](https://github.com/GluuFederation/tutorials/files/9219902/inbound-identity-sequence.txt)
-
-# Prerequisites
-
-- A Jans-auth Server (installation instructions [here](https://github.com/JanssenProject/jans/tree/main/jans-linux-setup#readme))
+- A Janssen auth Server (installation instructions [here](https://github.com/JanssenProject/jans/tree/main/jans-linux-setup#readme))
 - The [Passport Social authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py)
 - The [Passport JS Project](https://github.com/GluuFederation/tutorials/tree/master/oidc-sso-tutorials/code/node/jans-passport)
-- External Social Provider credentials: we are going to integrate google as an external provider so create credentials from [google developer portal](https://console.developers.google.com/apis/credentials)
-- RP application: This is your application that will be used by your users and where you want to add this auth feature. 
 
-# How does a passport pass user data securely to the Janssen server?
+# Authentication Flow
 
-In the below flow diagram you can see how the passport encrypts and sign the user data and pass it to the Janssen server.
+After users authenticate at the external social identity provider, the control flows back to Janssen Authentication server where the user is verified and the user-id is provisioned into the Janssen server.
 
-On the Janssen server side the verification of jwt, decryption of data, add/update user into LDAP, and authenticate user, all these things happen in [Passport Social authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py). You can check logic and flow in [the script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py).
+[Diagram source file](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/files/inbound-identity-sequence.txt)
 
-[sequencediagram.org source file is here](https://github.com/GluuFederation/tutorials/files/9219915/passport-data-sequence.txt)
+![jans-passport-inbound-identity](https://user-images.githubusercontent.com/39133739/182554283-b0846b8c-e3d5-4796-85a3-794776713c95.png)
+
+# Role of Passport-JS and Janssen's Authentication server
+
+1. Passport-js library encrypts and signs user data before passing it to the Janssen server.
+2. Janssen Auth server verifies the received JWT, decrypts data, add/update user into LDAP, and marks the user as authenticated. 
+Check [Passport-JS](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/server/routes.js#L175) and [Script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py#L366) Code For details see.
+
+[Diagram source file](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/files/passport-data-sequence.txt)
 
 ![jans-passport-data](https://user-images.githubusercontent.com/39133739/181759914-a89bb296-fd98-4856-a611-567b68593a07.png)
 
@@ -72,7 +58,7 @@ pm2 stop <id>
 pm2 restart <id>
 ```
 
-### passport configurations
+## Passport-JS Project configurations
 
 Use [config/production.js](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/config/production.js) for configurations.
 
@@ -86,10 +72,11 @@ Use [config/production.js](https://github.com/GluuFederation/tutorials/blob/mast
 | saltFile | Just a text file with random text. After Janssen server installation you will get the salt file at `/etc/jans/conf/salt`. Use this same file, during verification Janssen, uses the same salt file. It is used to encrypt user data that is inside jwt. Check [server/routes.js:L175](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/server/routes.js#L175) for details and implementation. |
 | postProfileEndpoint | `Format: https://<your.jans.server.com>/jans-auth/postlogin.htm`, After getting user info passport sends user jwt to this endpoint for further auth flow. |
 | failureRedirectUrl | `Format: https://<your.jans.server.com>/jans-auth/auth/passport/passportlogin.htm`, Once anything fails at the passport side then it will redirect to failureRedirectUrl with an error message. |
+| loggingDirPath | Default is `./logs/` means you will find logs in your current Passport-JS project folder. |
 
 check [config/production.js](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/config/production.js) for other application configurations.
 
-### External Social Provider configurations
+## External Social Provider configurations
 
 It is an array of JSON objects. Each object will be your provider. We are using [Passport-JS](https://www.passportjs.org/). Below is the sample for google, apple, and Facebook as external social providers.
 
@@ -161,9 +148,9 @@ It is an array of JSON objects. Each object will be your provider. We are using 
 | emailLinkingSafe | It is not required to be `true`. If you want to link to existing users then set it to true |
 | options | For social provider you just need to set two-property inside `options` i.e. `clientID` and `clientSecret`. In `apple` case few more properties. you can check [strategies documents](https://www.passportjs.org/packages/) for extra options. |
 
-### Strategies and configurations
+## Passport-JS Strategies and configurations
 
-Below strategies are already available in the passport.
+Below strategies are already available in the Passport-JS project.
 
 | Provider | Strategy Id | Mapping |
 |----------|-------------|---------|
@@ -195,7 +182,8 @@ Now you will understand why we have `jans-fqdn` in passport provider callback UR
 ## Add passport-social script
 
 Download the script from [here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py) and add it to Janssen Server using `jans-cli`. After Janssen Server installation, you will get `jans-cli`. 
-Follow the [instructions here](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) to add a custom script in Janssen.
+
+Follow [this jans-cli guide](https://jans.io/docs/config-guide/jans-cli/im/im-custom-scripts/) to add a custom script in Janssen.
 
 The custom script has the following properties:
 
@@ -205,16 +193,17 @@ The custom script has the following properties:
 | key_store_password | Keystore file secret password |
 | providers_json_file | Provider JSON file which you are also using for passport config. |
 
-Given is the example of `jans-cli` to add the script:
-![jans-cli-script-add](https://user-images.githubusercontent.com/39133739/176181846-d7c6dbd3-fc3b-4942-9595-66ef56672f11.png)
-
 > Note: After adding and enabling successfully, you can check your Janssen's Auth Server OpenID Connect configuration by navigating to the following URL: https://your-jans-server.com/.well-known/openid-configuration. Find `"acr_values_supported"` and you should see `passport-social`. 
 
 > Note: Once you initiate auth request from your RP Application make sure to add `acr_values=passport-social` in the request. acr_values is your script name.
 
+## Customize login pages 
+
+`Passport-social` script uses `passportlogin.xhtml` and `passportpostlogin.xhtml` which are already comes which Janssen installation. No need to do anything. For UI Customization, you can download current page source code from [here](https://github.com/JanssenProject/jans/tree/main/jans-auth-server/server/src/main/webapp/auth/passport), modify UI, replace pages at path `/opt/jans/jetty/jans-auth/custom/pages/auth/passport/` and restart `jans-auth` server.
+
 ## Generate Keystore
 
-passport sends private key sign user data jwt to janssen server, for that we need to generate Keystore. keystore is a safe and passport-protected private key container. Use the below commands:
+Passport sends private key sign user data jwt to janssen server, for that we need to generate Keystore. keystore is a safe and passport-protected private key container. Use the below commands:
 
 ```
 # generate Keystore
