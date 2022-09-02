@@ -4,7 +4,9 @@
 Note: Do not use it for production. It is just for testing. Use `https://mkjwk.org/` for testing keys.
 
 ```js
+// Example
 // jwks with private key `d`
+// it will be used by your client app (not op)
 {
     "keys": [
         {
@@ -39,31 +41,6 @@ Note: Do not use it for production. It is just for testing. Use `https://mkjwk.o
         }
     ]
 }
-```
-
-```
------BEGIN PRIVATE KEY-----
-MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDEWTSuw2nDipgq5sjT
-Rb7Ha/cqTLewRyySdtqmugPq7Q==
------END PRIVATE KEY-----
-```
-
-```
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwwkzc+dRkv5YXPCKBNva1xsXrlQU
-SGcUdc/s/X566ZY6+H2yBPl/dKWXp+9NIrGn72tu36ewhZxoRBF93wTvPg==
------END PUBLIC KEY-----
-```
-
-```
------BEGIN CERTIFICATE-----
-MIIBGzCBwqADAgECAgYBgFCSqUwwCgYIKoZIzj0EAwIwFTETMBEGA1UEAwwKcXdl
-cnR5dWlvcDAeFw0yMjA0MjIwOTIwMzBaFw0yMzAyMTYwOTIwMzBaMBUxEzARBgNV
-BAMMCnF3ZXJ0eXVpb3AwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATDCTNz51GS
-/lhc8IoE29rXGxeuVBRIZxR1z+z9fnrpljr4fbIE+X90pZen700isafva27fp7CF
-nGhEEX3fBO8+MAoGCCqGSM49BAMCA0gAMEUCIQDs6XKf6w8Ayeh7UaXkvoSjIdfF
-QhpZFkNzuBuX4j4gwAIgfvFwrrtv95ZqwpV5QXjE71SL8OSGLWccRDaVZ7TLxLE=
------END CERTIFICATE-----
 ```
 
 ## Node JS RP Client
