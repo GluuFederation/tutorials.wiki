@@ -3,10 +3,17 @@
 
 Note: Do not use it for production. It is just for testing. Use `https://mkjwk.org/` for testing keys.
 
+It will be used by your client app (not op).
+```
+-----BEGIN PRIVATE KEY-----
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDEWTSuw2nDipgq5sjT
+Rb7Ha/cqTLewRyySdtqmugPq7Q==
+-----END PRIVATE KEY-----
+```
+
 ```js
 // Example
 // jwks with private key `d`
-// it will be used by your client app (not op)
 {
     "keys": [
         {
