@@ -6,9 +6,9 @@ We will use [interception authentication script](https://github.com/GluuFederati
 
 You can add any external OAuth2 server login option, or authentication, and add authenticated users to your Janssen server A.K.A. Inbound-identity.
 
-[sequencediagram.org source file is here](https://github.com/GluuFederation/tutorials/files/9220434/jans-sequence-flow.txt)
+[Diagram source file](https://raw.githubusercontent.com/GluuFederation/tutorials/master/oidc-sso-tutorials/code/script/oidc-inbound-script/files/jans-sequence-flow.txt)
 
-![inbound-identity-app-flow](https://user-images.githubusercontent.com/39133739/181773284-9ed32616-4966-481c-a68a-1888010daa91.png)
+![inbound-identity-app-flow](https://raw.githubusercontent.com/GluuFederation/tutorials/master/oidc-sso-tutorials/code/script/oidc-inbound-script/files/jans-sequence-flow.png)
 
 # Prerequisites
 
