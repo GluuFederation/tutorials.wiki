@@ -2,9 +2,9 @@ In this tutorial, we will see how you can integrate inbound external oauth2 prov
 
 We will use [interception authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py) for whole flow. Currently, It supports `Authorization Code Flow` and `client_secret_post` token endpoint auth method.  
 
-## What is Inbound identity?
+## Authentication Flow
 
-You can add any external OAuth2 server login option, or authentication, and add authenticated users to your Janssen server.
+You can add any external OAuth2 server login option, or authentication, and add authenticated users to your Janssen server A.K.A. Inbound-identity.
 
 [sequencediagram.org source file is here](https://github.com/GluuFederation/tutorials/files/9220434/jans-sequence-flow.txt)
 
