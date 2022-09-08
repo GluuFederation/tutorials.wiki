@@ -1,10 +1,10 @@
-In this tutorial, we will see how you can integrate inbound external oauth2 provider authentication in the Janssen server. If you are looking for social login support then checkout [passport](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/README.md) module for that.
+In this tutorial, we will see how you can integrate inbound external oauth2 provider authentication in the Janssen server. If you are looking for social login support then check out [passport](https://jans.io/docs/admin/recipes/passportjs/) module for that.
 
 We will use [interception authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py) for whole flow. Currently, It supports `Authorization Code Flow` and `client_secret_post` token endpoint auth method.  
 
 ## What is Inbound identity?
 
-You can add any external OAuth2 server login option, authentication, and add authenticated users to your Janssen server.
+You can add any external OAuth2 server login option, or authentication, and add authenticated users to your Janssen server.
 
 [sequencediagram.org source file is here](https://github.com/GluuFederation/tutorials/files/9220434/jans-sequence-flow.txt)
 
