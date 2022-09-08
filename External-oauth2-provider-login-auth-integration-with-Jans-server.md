@@ -50,9 +50,9 @@ You can add any external OAuth2 server login option, or authentication, and add 
 | redirect_uri | Sample: `https://<your.jans.server>/jans-auth/postlogin.htm`, This is redirect URL where your OAuth2 server redirect back with `code`. Use this same URL to configure `redirect urls` at your external OAuth2 server.|
 | scope | OAuth scopes |
 | auto_redirect | If true, it will automatically redirect to external OAuth2 server otherwise you will get one button on jans login page. |
-| title | This property is use to set text for button which shown on jans login page |
+| title | This property is used to set text for a button which is shown on jans login page |
 
-3. Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) and place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/oidc.xhtml`. Rename it to `oidc.xhtml`.
+3. Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) and place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
 
 4. Follow [these instructions](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) to add [script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py) in jans server. In the name field, you can add `oidc`. This name will be your acr value.
 
