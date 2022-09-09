@@ -10,14 +10,14 @@ You can add any external OAuth2 server authentication option and add authenticat
 
 ![inbound-identity-app-flow](https://raw.githubusercontent.com/GluuFederation/tutorials/master/oidc-sso-tutorials/code/script/oidc-inbound-script/files/jans-sequence-flow.png)
 
-# Prerequisites
+## Prerequisites
 
 - A Jans-auth Server (installation instructions [here](https://github.com/JanssenProject/jans/tree/main/jans-linux-setup#readme))
 - The [external oauth2 server authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 - External OAuth2 Provider credentials: you can choose any external OP server that follows OAuth2 standards and authentication features.  
 - RP application: This is your application that will be used by your users and where you want to add this auth feature.
 
-# Configure Janssen server
+## Configure Janssen server
 
 1. [Download script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 
