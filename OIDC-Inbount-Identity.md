@@ -52,10 +52,7 @@ rp->>browser: Page is accessed
 
 ### 1. Add Custom Script
 
-   - Create `cs.json` with the contents of a CUSTOM script. To do that, run the following command.
-      ```
-      /opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript > /tmp/cs.json
-      ```
+   - Create `cs.json` with the contents of a CUSTOM script.
 
    - Edit the `cs.json` file's contents to reflect the addition of the oidc custom script.
 
@@ -131,12 +128,16 @@ rp->>browser: Page is accessed
          }
          ```
 
-3. Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) and place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
+      - Add the custom script
+         ```
+         /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
+         ```         
+### 2. Login Page Jans Setup
 
-4. Follow [these instructions](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) to add [script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py) in jans server. In the name field, you can add `oidc`. This name will be your acr value.
+- Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) 
+- Place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
+- Restart jans-auth server `service jans-auth restart`
 
-5. Restart jans-auth server `service jans-auth restart`
+## Test with RP Client
 
-## Testing at RP application
-
-RP(Relying party) is an application that will be used by your users when you want to add authentication and protect resources. Once you initiate auth request from your RP Application make sure to add `acr_values=oidc` in the request. acr_values is your script name as configured above.
+RP(Relying party) is an application that will be used by your users when you want to add authentication and protect resources. Once you initiate auth request from your RP Application make sure to add `acr_values=oidc` in the request. `acr_values` is your script name as configured above.
