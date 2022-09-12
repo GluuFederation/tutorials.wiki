@@ -12,6 +12,11 @@ sequenceDiagram
 
 title OIDC Inbound Identity Flow
 
+participant browser as Browser
+participant rp as RP
+participant jans as Jans Authz Server
+participant eidp as External Provider
+
 autonumber
 browser->>rp: Request page
 browser->>jans: Invoke /authorize endpoint
