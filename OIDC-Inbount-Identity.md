@@ -50,9 +50,11 @@ rp->>browser: Page is accessed
 
 ## Configure Janssen server
 
-1. [Download script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
+### 1. Add Custom Script
 
-2. This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
+   - [Download script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
+
+   - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
 
 ```
 // oidc_creds_file: /opt/oidc.json
