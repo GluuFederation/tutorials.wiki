@@ -52,7 +52,14 @@ rp->>browser: Page is accessed
 
 ### 1. Add Custom Script
 
-   - [Download script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
+   - Create `cs.json` with the contents of a CUSTOM script. To do that, run the following command.
+      ```
+      /opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript > /tmp/cs.json
+      ```
+
+   - Edit the file's contents to reflect the addition of the oidc custom script.
+
+   - [Download `oidc-jans-script.py` script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 
    - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
 
@@ -75,15 +82,15 @@ rp->>browser: Page is accessed
    | Property | Description |
    |----------|-------------|
    | op_server | Your external OAuth2 server FQDN |
-| client_id | Client id of your external OAuth2 server |
-| client_secret | Client secret of your external OAuth2 server |
-| authorization_uri | Authorization endpoint of your external OAuth2 server |
-| token_uri | Token endpoint of your external OAuth2 server |
-| userinfo_uri | Userinfo endpoint of your external OAuth2 server |
-| redirect_uri | Sample: `https://<your.jans.server>/jans-auth/postlogin.htm`, This is redirect URL where your OAuth2 server redirect back with `code`. Use this same URL to configure `redirect urls` at your external OAuth2 server.|
-| scope | OAuth scopes |
-| auto_redirect | If true, it will automatically redirect to external OAuth2 server otherwise you will get one button on jans login page. |
-| title | This property is used to set text for a button which is shown on jans login page |
+   | client_id | Client id of your external OAuth2 server |
+   | client_secret | Client secret of your external OAuth2 server |
+   | authorization_uri | Authorization endpoint of your external OAuth2 server |
+   | token_uri | Token endpoint of your external OAuth2 server |
+   | userinfo_uri | Userinfo endpoint of your external OAuth2 server |
+   | redirect_uri | Sample: `https://<your.jans.server>/jans-auth/postlogin.htm`, This is redirect URL where your OAuth2 server redirect back with `code`. Use this same URL to configure `redirect urls` at your external OAuth2 server.|
+   | scope | OAuth scopes |
+   | auto_redirect | If true, it will automatically redirect to external OAuth2 server otherwise you will get one button on jans login page.|
+   | title | This property is used to set text for a button which is shown on jans login page |
 
 3. Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) and place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
 
