@@ -64,20 +64,20 @@ rp->>browser: Page is accessed
       - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
 
          ```
-   // oidc_creds_file: /opt/oidc.json
-   {
-      "op_server": "https://your.external.oauth2.server",
-      "client_id": "xxxxxxxxxxxxxxxx-xxxxx-external-oauth2",
-      "client_secret": "xxxxxxxxxxxxxx-xxxxx-external-oauth2",
-      "authorization_uri": "https://your.external.oauth2.server/xx/xxxx",
-      "token_uri": "https://your.external.oauth2.server/oauth/xx/xxx",
-      "userinfo_uri": "https://your.external.oauth2.server/xxx/xxx",
-      "redirect_uri": "https://your.jans.server/jans-auth/postlogin.htm",
-      "scope": "openid profile email",
-      "auto_redirect": false,
-      "title": "Login with OAuth2"
-   }
-      ```
+         // oidc_creds_file: /opt/oidc.json
+         {
+         "op_server": "https://your.external.oauth2.server",
+         "client_id": "xxxxxxxxxxxxxxxx-xxxxx-external-oauth2",
+         "client_secret": "xxxxxxxxxxxxxx-xxxxx-external-oauth2",
+         "authorization_uri": "https://your.external.oauth2.server/xx/xxxx",
+         "token_uri": "https://your.external.oauth2.server/oauth/xx/xxx",
+         "userinfo_uri": "https://your.external.oauth2.server/xxx/xxx",
+         "redirect_uri": "https://your.jans.server/jans-auth/postlogin.htm",
+         "scope": "openid profile email",
+         "auto_redirect": false,
+         "title": "Login with OAuth2"
+         }
+         ```
 
    | Property | Description |
    |----------|-------------|
