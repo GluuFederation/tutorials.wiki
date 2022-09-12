@@ -63,7 +63,7 @@ rp->>browser: Page is accessed
 
       - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
 
-   ```
+         ```
    // oidc_creds_file: /opt/oidc.json
    {
       "op_server": "https://your.external.oauth2.server",
@@ -77,7 +77,7 @@ rp->>browser: Page is accessed
       "auto_redirect": false,
       "title": "Login with OAuth2"
    }
-   ```
+      ```
 
    | Property | Description |
    |----------|-------------|
