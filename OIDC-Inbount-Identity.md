@@ -94,6 +94,7 @@ rp->>browser: Page is accessed
 
       - `name` field should reflect the use case
       - `script_type` field should be `PERSON_AUTHENTICATION`
+      - `cs.json` example:
 
          ```
          {
@@ -101,8 +102,8 @@ rp->>browser: Page is accessed
            "inum": null,
            "name": "oidc",
            "aliases": [],
-           "description": "DUO's custom script",
-           "script": "_file /root/script.py",
+           "description": "OIDC Inbound custom script",
+           "script": "_file /root/oidc-jans-script.py",
            "scriptType": "PERSON_AUTHENTICATION",
            "programmingLanguage": "JYTHON",
            "moduleProperties": {
