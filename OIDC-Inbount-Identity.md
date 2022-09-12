@@ -138,7 +138,7 @@ rp->>browser: Page is accessed
 - Place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
 - Restart jans-auth server `service jans-auth restart`
 
-Now `oidc` script is an available authentication mechanism for your Janssen Server. This means that using OpenID Connect `acr_values`, applications can now request Duo authentication for users.
+Now `oidc` script is an available authentication mechanism for your Janssen Server. This means that using OpenID Connect `acr_values`, applications can now request your external auth server for authentication.
 
 !!! Note To make sure `oidc` script has been enabled successfully, you can check your Janssen Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `acr_values_supported:` and you should see `oidc`.
 
