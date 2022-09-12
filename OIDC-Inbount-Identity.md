@@ -6,9 +6,37 @@ We will use [interception authentication script](https://github.com/GluuFederati
 
 You can add any external OAuth2 server authentication option and add authenticated users to your Janssen server A.K.A. Inbound-identity.
 
-[Diagram source file](https://raw.githubusercontent.com/GluuFederation/tutorials/master/oidc-sso-tutorials/code/script/oidc-inbound-script/files/jans-sequence-flow.txt)
+```
+mermaid
+sequenceDiagram
 
-![inbound-identity-app-flow](https://raw.githubusercontent.com/GluuFederation/tutorials/master/oidc-sso-tutorials/code/script/oidc-inbound-script/files/jans-sequence-flow.png)
+title OIDC Inbound Identity Flow
+
+fontawesome f268 "++**User's Browser**++" as browser #blue
+fontawesome5solid f2d0 "++**RP**++" as rp #purple
+fontawesome5solid f233 "++**Jans Authz Server**++" as jans #green
+fontawesome5solid f5fd "++**External Provider**++" as eidp #orange
+
+browser->rp: 1. Request page
+browser->jans: 2. Invoke /authorize endpoint
+jans->browser: 3. Present "Login with OAuth2" button
+browser->browser: 4. User click on button
+browser->eidp: 5. Redirect login request
+loop n times - (multistep authentication)
+eidp->browser: 6. Present login screen
+browser->eidp: 7. Present login credentials
+end
+eidp->eidp: 7. Authenticate user
+eidp->jans: 8. Redirect to callback url with success response(code)
+jans->jans: 9. Validate code, id_token, userinfo
+opt if new user
+jans->jans: 10. Dynamic enrollment or registration
+end
+jans->jans: 11. Create internal Jans session
+jans->rp: 12. Redirect with Success response
+rp->rp: 13. Validate response
+rp->browser: 14. Page is accessed
+```
 
 ## Prerequisites
 
@@ -21,7 +49,7 @@ You can add any external OAuth2 server authentication option and add authenticat
 
 1. [Download script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 
-2. This script needs to accept one property `oidc_creds_file`. which is JSON file with your external oauth2 server details
+2. This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
 
 ```
 // oidc_creds_file: /opt/oidc.json
