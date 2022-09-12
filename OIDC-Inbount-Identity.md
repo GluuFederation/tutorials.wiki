@@ -99,7 +99,7 @@ rp->>browser: Page is accessed
          {
            "dn": null,
            "inum": null,
-           "name": "duo",
+           "name": "oidc",
            "aliases": [],
            "description": "DUO's custom script",
            "script": "_file /root/script.py",
