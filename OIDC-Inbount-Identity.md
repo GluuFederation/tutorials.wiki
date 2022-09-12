@@ -56,7 +56,7 @@ rp->>browser: Page is accessed
 
    - Edit the `cs.json` file's contents to reflect the addition of the oidc custom script.
 
-      - [Download `oidc-jans-script.py` script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
+      - Populate the `script` field with `oidc-jans-script.py` script. [Download `oidc-jans-script.py` script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 
       - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details:
 
@@ -89,7 +89,7 @@ rp->>browser: Page is accessed
          | auto_redirect | If true, it will automatically redirect to external OAuth2 server otherwise you will get one button on jans login page.|
          | title | This property is used to set text for a button which is shown on jans login page |
 
-      - `name` field should reflect the use case
+      - `name` field should reflect the use case i.e. `oidc`
       - `script_type` field should be `PERSON_AUTHENTICATION`
       - `cs.json` example:
 
