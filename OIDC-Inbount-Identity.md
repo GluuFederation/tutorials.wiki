@@ -128,10 +128,11 @@ rp->>browser: Page is accessed
          }
          ```
 
-      - Add the custom script
-         ```
-         /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
-         ```         
+   - Add the custom script
+      ```
+      /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
+      ```
+         
 ### 2. Login Page Jans Setup
 
 - Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) 
