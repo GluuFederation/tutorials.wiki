@@ -61,7 +61,7 @@ rp->>browser: Page is accessed
 
       - [Download `oidc-jans-script.py` script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 
-      - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
+      - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details:
 
          ```
          // oidc_creds_file: /opt/oidc.json
@@ -91,6 +91,44 @@ rp->>browser: Page is accessed
          | scope | OAuth scopes |
          | auto_redirect | If true, it will automatically redirect to external OAuth2 server otherwise you will get one button on jans login page.|
          | title | This property is used to set text for a button which is shown on jans login page |
+
+      - `name` field should reflect the use case
+      - `script_type` field should be `PERSON_AUTHENTICATION`
+
+         ```
+         {
+           "dn": null,
+           "inum": null,
+           "name": "duo",
+           "aliases": [],
+           "description": "DUO's custom script",
+           "script": "_file /root/script.py",
+           "scriptType": "PERSON_AUTHENTICATION",
+           "programmingLanguage": "JYTHON",
+           "moduleProperties": {
+             "value1": null,
+             "value2": null,
+             "description": null
+           },
+           "configurationProperties": [
+             {
+               "value1": "oidc_creds_file",
+               "value2": "/opt/oidc.json",
+               "description": "External server details",
+               "hide": true
+             }
+           ],
+           "level": "integer",
+           "revision": 0,
+           "enabled": true,
+           "scriptError": {
+             "raisedAt": null,
+             "stackTrace": null
+           },
+           "modified": false,
+           "internal": false
+         }
+         ```
 
 3. Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) and place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
 
