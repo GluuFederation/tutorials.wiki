@@ -57,11 +57,11 @@ rp->>browser: Page is accessed
       /opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript > /tmp/cs.json
       ```
 
-   - Edit the file's contents to reflect the addition of the oidc custom script.
+   - Edit the `cs.json` file's contents to reflect the addition of the oidc custom script.
 
-   - [Download `oidc-jans-script.py` script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
+      - [Download `oidc-jans-script.py` script from here.](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-script.py)
 
-   - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
+      - This script needs to accept one property `oidc_creds_file`. which is a JSON file with your external oauth2 server details
 
    ```
    // oidc_creds_file: /opt/oidc.json
