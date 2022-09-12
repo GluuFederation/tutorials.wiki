@@ -12,30 +12,26 @@ sequenceDiagram
 
 title OIDC Inbound Identity Flow
 
-fontawesome f268 "++**User's Browser**++" as browser #blue
-fontawesome5solid f2d0 "++**RP**++" as rp #purple
-fontawesome5solid f233 "++**Jans Authz Server**++" as jans #green
-fontawesome5solid f5fd "++**External Provider**++" as eidp #orange
-
-browser->rp: 1. Request page
-browser->jans: 2. Invoke /authorize endpoint
-jans->browser: 3. Present "Login with OAuth2" button
-browser->browser: 4. User click on button
-browser->eidp: 5. Redirect login request
+autonumber
+browser->>rp: Request page
+browser->>jans: Invoke /authorize endpoint
+jans->>browser: Present "Login with OAuth2" button
+browser->>browser: User click on button
+browser->>eidp: Redirect login request
 loop n times - (multistep authentication)
-eidp->browser: 6. Present login screen
-browser->eidp: 7. Present login credentials
+eidp->>browser: Present login screen
+browser->>eidp: Present login credentials
 end
-eidp->eidp: 7. Authenticate user
-eidp->jans: 8. Redirect to callback url with success response(code)
-jans->jans: 9. Validate code, id_token, userinfo
+eidp->>eidp: Authenticate user
+eidp->>jans: Redirect to callback url with success response(code)
+jans->>jans: Validate code, id_token, userinfo
 opt if new user
-jans->jans: 10. Dynamic enrollment or registration
+jans->>jans: Dynamic enrollment or registration
 end
-jans->jans: 11. Create internal Jans session
-jans->rp: 12. Redirect with Success response
-rp->rp: 13. Validate response
-rp->browser: 14. Page is accessed
+jans->>jans: Create internal Jans session
+jans->>rp: Redirect with Success response
+rp->>rp: Validate response
+rp->>browser: Page is accessed
 ```
 
 ## Prerequisites
