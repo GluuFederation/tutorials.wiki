@@ -133,8 +133,9 @@ rp->>browser: Page is accessed
       /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
       ```
          
-### 2. Login Page Jans Setup
+### 2. Login Page Setup
 
+- OIDC Script needs a login page
 - Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) 
 - Place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
 - Restart jans-auth server `service jans-auth restart`
