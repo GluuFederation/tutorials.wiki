@@ -139,6 +139,7 @@ rp->>browser: Page is accessed
 - Download [oidc-jans-login.xhtml from here](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/script/oidc-inbound-script/oidc-jans-login.xhtml) 
 - Place it here `/opt/jans/jetty/jans-auth/custom/pages/auth/oidc/`. If folders are not there then create them in the same order. Rename it to `oidc.xhtml`.
 - Restart jans-auth server `service jans-auth restart`
+- Check [here](https://jans.io/docs/admin/developer/customization/customize-web-pages) for more details on custom login page.
 
 Now `oidc` script is an available authentication mechanism for your Janssen Server. This means that using OpenID Connect `acr_values`, applications can now request your external auth server for authentication.
 
