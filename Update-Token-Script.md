@@ -1,3 +1,26 @@
+## Modify Id token in Update Token script
+```
+    def modifyIdToken(self, jsonWebResponse, context):
+        print "Update token script. Modify idToken: %s" % jsonWebResponse
+
+        sessionIdService = CdiUtil.bean(SessionIdService)
+        session = sessionIdService.getSessionByDn(context.getGrant().getSessionDn());
+        sessionAttributes = session.getSessionAttributes()
+
+        jsonWebResponse.getClaims().setClaim("custom_claim_name", "custom_claim_value")
+        
+        if sessionAttributes.containsKey("github_username"):
+            jsonWebResponse.getClaims().setClaim("github_username", sessionAttributes.get("github_username"))
+
+        if sessionAttributes.containsKey("github_access_token"):
+            jsonWebResponse.getClaims().setClaim("github_access_token", sessionAttributes.get("github_access_token"))
+
+        print "Update token script. After modify idToken: %s" % jsonWebResponse
+        return True
+```
+
+
+## Full Script
 ```
 # oxAuth is available under the MIT License (2008). See http://opensource.org/licenses/MIT for full text.
 # Copyright (c) 2021, Gluu
