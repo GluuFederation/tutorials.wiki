@@ -1,3 +1,4 @@
+```
 # oxAuth is available under the MIT License (2008). See http://opensource.org/licenses/MIT for full text.
 # Copyright (c) 2021, Gluu
 #
@@ -73,3 +74,4 @@ class UpdateToken(UpdateTokenType):
     # context is reference of io.jans.as.server.service.external.context.ExternalUpdateTokenContext (in https://github.com/JanssenProject/jans-auth-server project, )
     def getAccessTokenLifetimeInSeconds(self, context):
         return 0
+```
