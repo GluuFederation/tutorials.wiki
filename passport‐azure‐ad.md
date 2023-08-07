@@ -5,6 +5,7 @@ Currently, gluu-passport is not supporting [passport-azure-ad](https://www.npmjs
 1. Install passport-azure-ad. Run below command inside chroot
 
 ```
+# service passport stop
 # cd /opt/gluu/node/passport
 # npm i 
 # npm i passport-azure-ad
