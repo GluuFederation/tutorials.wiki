@@ -60,3 +60,7 @@ module.exports = profile => {
 ![image](https://github.com/GluuFederation/tutorials/assets/39133739/aca3848c-c3f5-4fec-8019-7df9803176df)
 
 [More settings and configurations](https://www.npmjs.com/package/passport-azure-ad)
+
+5. Restart passport `service passport restart` and check service status `service passport status`
+
+6. Check passport.log for any error
